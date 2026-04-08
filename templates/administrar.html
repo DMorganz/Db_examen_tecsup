@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <title>Administrar Registros</title>
+</head>
+<body>
+    <h2>Registros en la Base de Datos</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>DNI</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Dirección</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fila in registros %}
+            <tr>
+                <td>{{ fila[1] }}</td> <td>{{ fila[2] }}</td> <td>{{ fila[3] }}</td> <td>{{ fila[4] }}</td> <td>
+                    <form action="{{ url_for('eliminar_registro', dni=fila[1]) }}" method="POST">
+                        <button type="submit" onclick="return confirm('¿Eliminar registro?')">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <br>
+    <a href="{{ url_for('index') }}">Registrar Nuevo</a>
+</body>
+</html>
